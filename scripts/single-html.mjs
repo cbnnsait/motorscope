@@ -5,7 +5,7 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 let html=await readFile(path.join(root,'index.html'),'utf8');
 // Keep this export independent of adjacent files and external font services.
 html=html.replace(/<link[^>]+href="https:\/\/fonts\.[^"]+"[^>]*>/g,'');
-for(const name of ['theme-init.js','signal-utils.js','app.js']) {
+for(const name of ['theme-init.js','signal-utils.js','app.js','downloads.js']) {
   const script=(await readFile(path.join(root,name),'utf8')).replace(/<\/script/gi,'<\\/script');
   html=html.replace(new RegExp(`<script src="${name.replaceAll('.','\\.')}"(?: defer)?></script>`),()=>`<script>\n${script}\n</script>`);
 }

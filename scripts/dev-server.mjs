@@ -6,8 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
 
 const defaultRoot=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-const publicFiles=new Set(['index.html','style.css','app.js','signal-utils.js','theme-init.js']);
-const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml'};
+const publicFiles=new Set(['index.html','MotorScope.html','style.css','app.js','signal-utils.js','theme-init.js','downloads.js']);
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.json':'application/json','.bin':'application/octet-stream','.apk':'application/vnd.android.package-archive','.txt':'text/plain; charset=utf-8'};
 const reloadScript=`<script>const source=new EventSource('/__dev/events');source.onmessage=event=>{if(event.data==='reload')location.reload()};</script>`;
 
 export async function createDevServer({root=defaultRoot,liveReload=true}={}) {
@@ -27,9 +27,9 @@ export async function createDevServer({root=defaultRoot,liveReload=true}={}) {
       res.write(': MotorScope live reload\n\n');clients.add(res);
       req.on('close',()=>clients.delete(res));return;
     }
-    const name=route==='/'?'index.html':route.replace(/^\//,'');
+    const name=route==='/'?'index.html':route==='/MotorScope'?'MotorScope.html':route.replace(/^\//,'');
     // Keep the editor, Git data and local tools outside the served website.
-    if(!publicFiles.has(name)&&!/^assets\/[a-zA-Z0-9_-]+\.(png|webp|svg)$/.test(name)) {
+    if(!publicFiles.has(name)&&!/^assets\/[a-zA-Z0-9_-]+\.(png|webp|svg)$/.test(name)&&!/^downloads\/(?:manifest\.json|SHA256\.txt|MotorScope-Android-MS-Preview\.apk|[a-f0-9]{16}-\d+\.bin)$/.test(name)) {
       res.writeHead(404,{'Content-Type':'text/plain; charset=utf-8'});res.end('Not found');return;
     }
     try {

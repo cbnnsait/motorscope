@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "files": {
+    "MotorScope-Kurulum.exe": {
+      "name": "MotorScope-Kurulum.exe",
+      "bytes": 60497920,
+      "sha256": "eb70376ed5ac33491e8f542a654d9d43dfe76dbf5bc432f6b0fc029cf9d6af9a",
+      "type": "application/vnd.microsoft.portable-executable",
+      "parts": [
+        {
+          "url": "eb70376ed5ac3349-0.bin",
+          "bytes": 8388608
+        },
+        {
+          "url": "eb70376ed5ac3349-1.bin",
+          "bytes": 8388608
+        },
+        {
+          "url": "eb70376ed5ac3349-2.bin",
+          "bytes": 8388608
+        },
+        {
+          "url": "eb70376ed5ac3349-3.bin",
+          "bytes": 8388608
+        },
+        {
+          "url": "eb70376ed5ac3349-4.bin",
+          "bytes": 8388608
+        },
+        {
+          "url": "eb70376ed5ac3349-5.bin",
+          "bytes": 8388608
+        },
+        {
+          "url": "eb70376ed5ac3349-6.bin",
+          "bytes": 8388608
+        },
+        {
+          "url": "eb70376ed5ac3349-7.bin",
+          "bytes": 1777664
+        }
+      ]
+    },
+    "MotorScope-Linux-MS-x86_64.tar.gz": {
+      "name": "MotorScope-Linux-MS-x86_64.tar.gz",
+      "bytes": 82740363,
+      "sha256": "0c69ad42a966d8641a454466cf63034ba10722bb24a63c83b6d2a8f5f63b59f4",
+      "type": "application/gzip",
+      "parts": [
+        {
+          "url": "0c69ad42a966d864-0.bin",
+          "bytes": 8388608
+        },
+        {
+          "url": "0c69ad42a966d864-1.bin",
+          "bytes": 8388608
+        },
+        {
+          "url": "0c69ad42a966d864-2.bin",
+          "bytes": 8388608
+        },
+        {
+          "url": "0c69ad42a966d864-3.bin",
+          "bytes": 8388608
+        },
+        {
+          "url": "0c69ad42a966d864-4.bin",
+          "bytes": 8388608
+        },
+        {
+          "url": "0c69ad42a966d864-5.bin",
+          "bytes": 8388608
+        },
+        {
+          "url": "0c69ad42a966d864-6.bin",
+          "bytes": 8388608
+        },
+        {
+          "url": "0c69ad42a966d864-7.bin",
+          "bytes": 8388608
+        },
+        {
+          "url": "0c69ad42a966d864-8.bin",
+          "bytes": 8388608
+        },
+        {
+          "url": "0c69ad42a966d864-9.bin",
+          "bytes": 7242891
+        }
+      ]
+    },
+    "MotorScope-Android-MS-Preview.apk": {
+      "name": "MotorScope-Android-MS-Preview.apk",
+      "bytes": 3703075,
+      "sha256": "bb8c170ab717fc75dd5645085ead098013f6b42fde6b6a009e505ecee1941d20",
+      "type": "application/vnd.android.package-archive",
+      "parts": [],
+      "url": "MotorScope-Android-MS-Preview.apk"
+    }
+  }
+}

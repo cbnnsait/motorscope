@@ -1,33 +1,44 @@
-# MotorScope — Visual Studio Code web projesi
+# MotorScope
 
-MotorScope tanıtım sitesi ve izleme arayüzü. HTML, CSS ve JavaScript kaynakları doğrudan bu klasördedir; bir site oluşturucu çalışma zamanı veya uzantı gerekmez.
+MotorScope web sitesinin güncel HTML, CSS ve JavaScript kaynakları. Tanıtım sayfası, açık/koyu tema, demo izleme paneli ve Windows / Linux / Android indirmeleri bu depodadır.
 
-## Windows'ta aç ve çalıştır
+## Çalıştırma
 
-1. `VS-Code-ile-Ac.cmd` dosyasına çift tıklayın. `MotorScope.code-workspace` VS Code'da açılır.
-2. Siteyi açmak için `MotorScope-Web-Baslat.cmd` dosyasına çift tıklayın. Adres: **http://127.0.0.1:5187**.
-3. VS Code'da dosyayı kaydedince tarayıcı otomatik yenilenir. Sunucuyu kapatmak için başlatma penceresinde Ctrl+C kullanın.
+Node.js 22 veya üzeri yeterlidir. Ek npm paketi veya ücretli araç gerekmez.
 
-VS Code içinden F5, Edge hata ayıklayıcısını ve geliştirme sunucusunu başlatır. Terminal → Run Task menüsünde siteyi başlatma, yayın paketi ve test görevleri de vardır. `index.html` içerik, `style.css` tasarım, `app.js` panel davranışı, `assets/` görseller içindir.
-
-Bu bilgisayarda resmi VS Code ve Node.js taşınabilir kopyaları `.tools/` altında hazırlanmıştır. Bu klasör Git'e/yayına dahil edilmez. Başka bir bilgisayarda VS Code ve Node.js 22+ kuruluysa aynı çalışma alanı kullanılabilir. Komutlar:
-
-```text
-node scripts/dev-server.mjs
-node scripts/build.mjs
-node --test tests/signal-utils.test.cjs tests/dev-server.test.mjs
+```sh
+git clone https://github.com/cbnnsait/motorscope.git
+cd motorscope
+npm run dev
 ```
 
-Standart Node.js/npm kurulumunda `npm run dev`, `npm run build` ve `npm test` de kullanılabilir; harici paket kurulması gerekmez.
+Tarayıcıda `http://127.0.0.1:5187` açın. Bu adres yalnız çalıştırdığınız bilgisayara aittir. VS Code için `MotorScope.code-workspace` dosyasını açabilirsiniz; F5 geliştirme sunucusunu ve Edge önizlemesini başlatır. Windows'taki `.cmd` başlatıcıları, sistemde Node.js / VS Code varsa veya isteğe bağlı `.tools/` kopyaları varsa çalışır.
 
-## Yayın
+## İnternete yayınlama
 
-`node scripts/build.mjs` yalnız gerekli web dosyalarını `dist/` içine kopyalar. Yerel geliştirme sunucusu, editör dosyalarını, `.git/` ve `.tools/` içeriğini sunmaz. Üretilen `dist/` herhangi bir statik barındırma hizmetinde yayınlanabilir.
+```sh
+npm test
+npm run build
+```
 
-Mevcut bağımsız yayın: https://cbnnsait.github.io/motorscope/
+Yayınlanacak klasör **`dist/`**. Adım adım teslim ve yayınlama bilgisi: [YAYINLAMA.md](YAYINLAMA.md).
 
-VS Code siteyi geliştirme ortamıdır; kendiliğinden `.com` veya başka bir internet alan adı vermez. Özel adres için alan adı/DNS ve barındırma ayarı gerekir.
+`downloads/` içindeki APK, indirme manifesti ve Windows/Linux paket parçaları da depoya dahildir. Başka bilgisayarda derlemek için eski Codex klasörlerine veya `outputs/` dizinine ihtiyaç yoktur. Derleme, paketlerin SHA-256 değerlerini doğrular.
 
-## Ölçüm bağlantısı
+## Dosyalar
 
-Açık/koyu tema ana sayfa ve panelde ortaktır, tercih tarayıcıda saklanır. Motor görseli temsili bir stüdyo görselidir. Bu yerel sürümde panel açıkça etiketlenmiş demo verilerle açılır. Gerçek hesap/ölçüm için Pi'nin aynı origin üzerindeki `/api/` ve `/ws` uçları gerekir; geliştirme sunucusu bunları taklit etmez. Yerel veya statik sitenin varlığı tek başına Ankara–İstanbul erişimi sağlamaz. Pi/ESP32 ve FFT hesaplama kodu bu düzenlemede değiştirilmedi.
+- `index.html`: sayfa içeriği ve panel yapısı.
+- `style.css`: duyarlı tasarım, açık/koyu tema.
+- `app.js`, `signal-utils.js`: panel etkileşimleri ve grafik yardımcıları.
+- `downloads.js`, `downloads/`: siteden dosya indirme.
+- `MotorScope.html`: CSS, JavaScript ve görselleri içine alınmış alternatif HTML. Uygulama indirmeleri için yanındaki `downloads/` klasörü gerekir.
+- `scripts/`: geliştirme sunucusu ve yayın paketi üretimi.
+- `_headers`, `_redirects`: destekleyen barındırmalarda indirme başlıkları ve `/MotorScope` yolu.
+
+## Mevcut durum
+
+Son yayındaki sürüm: https://motorscope.amicablepika4.chatgpt.site/MotorScope
+
+Bu depo ve kodlar ChatGPT aboneliğinden bağımsızdır. Yukarıdaki eski yayının abonelik sonrası devam edeceği garanti edilmemiştir; yeni barındırmayı arkadaşınız kurabilir. Netlify hesabı bağlama işlemi tamamlanmadı; bu depoda Netlify oturumu veya anahtar yoktur.
+
+Panel tanıtımda açıkça etiketlenmiş demo veri gösterir. Gerçek veri, hesap girişi ve kayıt kontrolü için Pi merkezinin aynı origin üzerinde `/api/` ve `/ws` uçlarını sağlaması gerekir. Statik yayın tek başına Ankara–İstanbul motor bağlantısı kurmaz. Pi, ESP32 ve FFT hesaplama kodları bu web tesliminde değiştirilmedi.

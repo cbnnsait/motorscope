@@ -15,7 +15,11 @@ test('dev server serves the website but never Git data, local tools or arbitrary
   await mkdir(path.join(root,'assets'));
   await mkdir(path.join(root,'.git'));
   await mkdir(path.join(root,'.tools'));
+  await mkdir(path.join(root,'downloads'));
   await writeFile(path.join(root,'index.html'),'<body>MotorScope</body>');
+  await writeFile(path.join(root,'downloads.js'),'/* download controls */');
+  await writeFile(path.join(root,'downloads','manifest.json'),'{"version":1}');
+  await writeFile(path.join(root,'downloads','private.json'),'not-public');
   await writeFile(path.join(root,'.git','config'),'private-git-config');
   await writeFile(path.join(root,'.tools','local.json'),'local-settings');
   await writeFile(path.join(root,'README.md'),'not-a-web-asset');
@@ -26,7 +30,9 @@ test('dev server serves the website but never Git data, local tools or arbitrary
     assert.equal(response.status,200);
     assert.match(await response.text(),/EventSource/);
     assert.equal((await fetch(base+'/__dev/status')).status,200);
-    for(const name of ['.git/config','.tools/local.json','README.md','%2e%2e%2f.git/config'])assert.equal((await fetch(base+'/'+name)).status,404);
+    assert.equal((await fetch(base+'/downloads.js')).status,200);
+    assert.equal((await fetch(base+'/downloads/manifest.json')).status,200);
+    for(const name of ['.git/config','.tools/local.json','README.md','downloads/private.json','%2e%2e%2f.git/config'])assert.equal((await fetch(base+'/'+name)).status,404);
     assert.equal((await fetch(base+'/',{method:'POST',body:'test'})).status,405);
     const head=await fetch(base+'/',{method:'HEAD'});assert.equal(head.status,200);assert.equal(await head.text(),'');
   } finally {await app.close();await cleanupFixture(root)}

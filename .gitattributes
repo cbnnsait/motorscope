@@ -1,0 +1,4 @@
+*.bin binary
+*.apk binary
+*.exe binary
+*.gz binary

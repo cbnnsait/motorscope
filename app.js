@@ -1,7 +1,5 @@
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const RELEASE='https://github.com/NayZ37/bitirme-projesi/releases/tag/motorscope-ms-swipe-2026.12.06-preview';
-const DOWNLOAD='https://github.com/NayZ37/bitirme-projesi/releases/download/motorscope-ms-swipe-2026.12.06-preview/';
 const S={mode:'demo',view:'live',user:null,csrf:'',available:false,records:[],rows:[],spectrum:null,state:{},paused:false,socket:null,live:false,lastPacket:0,retry:0,generation:0,command:false};
 let toastTimer,reconnectTimer,expanded=null,demoPhase=0,recordsPending=false;
 const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -20,7 +18,6 @@ function navigatePanel(view){S.view=['live','archive','compare','settings'].incl
 function route(){const panel=location.hash.startsWith('#panel');$('.skip-link').href=panel?'#panel-main':'#main-content';$('#marketing').hidden=panel;$('#workspace').hidden=!panel;if(panel){navigatePanel(location.hash==='#panel-main'?S.view:location.hash.split('/')[1]||'live')}else{updateSubscription();requestAnimationFrame(drawMarketing)}if(panel||!location.hash||location.hash==="#")window.scrollTo(0,0);else requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"}))}
 function showPanel(){location.hash='panel/live';route()}
 $$('[data-panel]').forEach(b=>b.onclick=showPanel);$$('[data-view],[data-go]').forEach(b=>b.onclick=()=>{location.hash='panel/'+(b.dataset.view||b.dataset.go)});
-$$('[data-download]').forEach(a=>{a.href=DOWNLOAD+a.dataset.download;a.target='_blank';a.rel='noopener noreferrer'});$$('[data-release]').forEach(a=>{a.href=RELEASE;a.target='_blank';a.rel='noopener noreferrer'});
 $$('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());$$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}));
 $$('[data-connect]').forEach(b=>b.onclick=()=>openDialog('#connect-dialog'));$('#connection-help').onclick=()=>openDialog('#connect-dialog');$('#continue-demo').onclick=()=>{$('#connect-dialog').close();showPanel()};
 $('#connect-form').onsubmit=e=>{e.preventDefault();try{const url=new URL($('#station-address').value);if(url.protocol!=='https:'||url.username||url.password||url.search||url.hash||url.pathname!=='/')throw Error('Yalnız güvenilir bir HTTPS merkez adresi girin; kullanıcı adı veya şifreyi adrese yazmayın.');location.assign(url.origin+'/site/#panel/live')}catch(error){toast(error.message||'Merkez adresi geçersiz.')}};

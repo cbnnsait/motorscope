@@ -1,0 +1,8 @@
+/downloads/MotorScope-Android-MS-Preview.apk
+  Content-Disposition: attachment; filename="MotorScope-Android-MS-Preview.apk"
+  Content-Type: application/vnd.android.package-archive
+/downloads/*.bin
+  Cache-Control: public, max-age=31536000, immutable
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

@@ -1,4 +1,6 @@
 .tools/
 dist/
+.netlify/
+installers/
 *.log
 .DS_Store
