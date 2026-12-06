@@ -1,0 +1,67 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "MotorScope: siteyi baslat",
+      "type": "shell",
+      "command": "node",
+      "args": [
+        "scripts/dev-server.mjs"
+      ],
+      "windows": {
+        "command": "${workspaceFolder}\\scripts\\run-node.cmd"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "motorscope",
+        "pattern": {
+          "regexp": "^(.+):(\\d+):(\\d+): (.+)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "message": 4
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^MotorScope dev server starting",
+          "endsPattern": "^Local: http://127\\.0\\.0\\.1:"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "MotorScope: yayin paketi",
+      "type": "shell",
+      "command": "node",
+      "windows": {
+        "command": "${workspaceFolder}\\scripts\\run-node.cmd"
+      },
+      "args": [
+        "scripts/build.mjs"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "MotorScope: testler",
+      "type": "shell",
+      "command": "node",
+      "windows": {
+        "command": "${workspaceFolder}\\scripts\\run-node.cmd"
+      },
+      "args": [
+        "--test",
+        "tests/signal-utils.test.cjs",
+        "tests/dev-server.test.mjs"
+      ],
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}
