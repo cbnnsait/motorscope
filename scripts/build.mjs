@@ -9,4 +9,6 @@ for(const name of await readdir(path.join(root,'assets'))){
   if(/^[a-zA-Z0-9_-]+\.(png|webp|svg)$/.test(name))await copyFile(path.join(root,'assets',name),path.join(dist,'assets',name));
 }
 await writeFile(path.join(dist,'.nojekyll'),'');
+await import('./single-html.mjs');
+await copyFile(path.join(root,'MotorScope.html'),path.join(dist,'MotorScope.html'));
 console.log('Yayin paketi: '+dist);
