@@ -26,3 +26,10 @@
 @media(max-width:1150px){.motor-art.motor-photo{height:330px;top:62px}}
 @media(max-width:900px){.site-theme-toggle{order:2;margin-left:0}.site-menu-toggle{order:4}.site-header .button{order:3}.site-header{gap:10px}.site-header .brand{font-size:21px}.motor-art.motor-photo{height:350px;top:49px}}
 @media(max-width:420px){.site-header{gap:7px;padding:0 12px}.site-header .brand{font-size:18px;gap:5px}.site-header .brand img{width:29px;height:29px}.site-header .icon-button{width:30px;height:34px;font-size:18px}.site-header .button{font-size:10px;padding:9px;min-height:36px}.motor-art.motor-photo{width:110%;left:-5%;height:350px;top:50px}}
+
+/* Keep mounting feet visible above the signal card. */
+.motor-art.motor-photo{height:330px;top:65px}
+@media(min-width:1550px){.motor-art.motor-photo{height:390px;top:55px}}
+@media(max-width:1150px){.motor-art.motor-photo{height:290px;top:58px}}
+@media(max-width:900px){.motor-art.motor-photo{height:285px;top:55px}}
+@media(max-width:420px){.motor-art.motor-photo{height:285px;top:55px}}
